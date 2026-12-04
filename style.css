@@ -1,0 +1,215 @@
+/* ============================================================
+   Álbum de la boda — Bernardo & Angie
+   Si los colores o las letras no coinciden con la invitación,
+   cambia SOLO las variables de este bloque.
+   ============================================================ */
+:root {
+  --crema: #f8f4ea;          /* fondo (mismo theme-color de la invitación) */
+  --crema-oscuro: #efe8d6;
+  --verde: #6f8a72;          /* eucalipto */
+  --verde-oscuro: #3f5547;   /* texto principal */
+  --dorado: #b79a63;         /* detalles */
+  --blanco: #fffdf8;
+  --sombra: 0 6px 22px rgba(63, 85, 71, 0.12);
+
+  --fuente-titulo: 'Great Vibes', 'Brush Script MT', cursive;
+  --fuente-texto: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--crema);
+  color: var(--verde-oscuro);
+  font-family: var(--fuente-texto);
+  font-size: 19px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ---------- Ramas decorativas ---------- */
+.rama {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  width: clamp(120px, 38vw, 260px);
+  height: auto;
+  opacity: 0.9;
+}
+.rama-sup-izq { top: -10px; left: -20px; }
+.rama-sup-der { top: -10px; right: -20px; transform: scaleX(-1); }
+.rama-inf-izq { bottom: -10px; left: -20px; }
+.rama-inf-der { bottom: -10px; right: -20px; transform: scaleX(-1); }
+
+/* ---------- Estructura ---------- */
+.contenedor {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 18px 90px;
+}
+
+.portada { text-align: center; margin-bottom: 28px; }
+.mini {
+  margin: 0;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--dorado);
+}
+.nombres {
+  margin: 6px 0 10px;
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 12vw, 4.6rem);
+  line-height: 1.1;
+  color: var(--verde-oscuro);
+}
+.amp { color: var(--dorado); padding: 0 4px; }
+.frase { margin: 0 auto; max-width: 460px; font-size: 1.1rem; font-style: italic; }
+
+/* ---------- Tarjeta de subida ---------- */
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid rgba(183, 154, 99, 0.35);
+  border-radius: 20px;
+  padding: 24px 20px;
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+h2 {
+  margin: 0 0 14px;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.campo { display: block; text-align: left; margin-bottom: 16px; }
+.campo span { display: block; font-size: 0.95rem; margin-bottom: 4px; color: var(--verde); }
+.campo input {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(111, 138, 114, 0.45);
+  background: var(--crema);
+  color: var(--verde-oscuro);
+}
+.campo input:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
+
+.boton {
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  width: 100%;
+  padding: 15px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--verde);
+  color: var(--blanco);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(63, 85, 71, 0.22);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.boton:hover { background: var(--verde-oscuro); }
+.boton:active { transform: scale(0.98); }
+.boton:disabled { opacity: 0.6; cursor: default; }
+
+.boton-suave {
+  width: auto;
+  padding: 9px 20px;
+  background: transparent;
+  color: var(--verde-oscuro);
+  border: 1px solid var(--verde);
+  box-shadow: none;
+}
+.boton-suave:hover { background: var(--crema-oscuro); }
+
+.nota { margin: 12px 0 0; font-size: 0.92rem; color: var(--verde); }
+
+/* ---------- Lista de subidas ---------- */
+.lista-subidas { list-style: none; margin: 16px 0 0; padding: 0; text-align: left; }
+.lista-subidas li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px dashed rgba(183, 154, 99, 0.4);
+  font-size: 0.95rem;
+}
+.lista-subidas .nombre-archivo { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.estado { font-weight: 600; white-space: nowrap; }
+.estado.ok { color: var(--verde); }
+.estado.error { color: #b0503f; }
+.estado.cargando { color: var(--dorado); }
+
+/* ---------- Galería ---------- */
+.galeria-seccion { margin-top: 38px; }
+.galeria-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.galeria-cabecera h2 { margin: 0; }
+.contador { margin: 4px 0 14px; color: var(--verde); font-size: 0.95rem; }
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+@media (min-width: 600px) { .galeria { grid-template-columns: repeat(4, 1fr); gap: 8px; } }
+
+.miniatura {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: none;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--crema-oscuro);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(63, 85, 71, 0.15);
+}
+.miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.mensaje { text-align: center; color: var(--verde); margin: 16px 0 0; }
+#btn-mas { display: block; margin: 16px auto 0; }
+#btn-mas[hidden] { display: none; }
+
+.pie { text-align: center; margin-top: 46px; font-style: italic; color: var(--dorado); }
+
+/* ---------- Visor ---------- */
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(30, 40, 33, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+}
+.visor[hidden] { display: none; }
+.visor img { max-width: 100%; max-height: 78vh; border-radius: 10px; }
+.visor-cerrar {
+  position: absolute;
+  top: 12px; right: 16px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.visor-descarga {
+  color: var(--blanco);
+  border: 1px solid var(--dorado);
+  padding: 8px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+}

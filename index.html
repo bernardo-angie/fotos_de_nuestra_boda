@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f4ea">
+  <title>Bernardo & Angie — Álbum de la boda</title>
+  <meta name="description" content="Álbum compartido de la boda de Bernardo & Angie">
+
+  <!-- Si la invitación usa otras tipografías, cámbialas aquí y en las variables de style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ramas decorativas (las mismas imágenes de la invitación: carpeta img/hojas) -->
+  <img class="rama rama-sup-izq" src="img/hojas/rama-1.png" alt="" aria-hidden="true" onerror="this.remove()">
+  <img class="rama rama-sup-der" src="img/hojas/rama-2.png" alt="" aria-hidden="true" onerror="this.remove()">
+  <img class="rama rama-inf-izq" src="img/hojas/rama-5.png" alt="" aria-hidden="true" onerror="this.remove()">
+  <img class="rama rama-inf-der" src="img/hojas/rama-6.png" alt="" aria-hidden="true" onerror="this.remove()">
+
+  <main class="contenedor">
+
+    <header class="portada">
+      <p class="mini">Álbum de la boda</p>
+      <h1 class="nombres">Bernardo <span class="amp">&</span> Angie</h1>
+      <p class="frase">Gracias por acompañarnos. Sube aquí las fotos que tomes y mira las de todos los demás.</p>
+    </header>
+
+    <!-- SUBIR FOTOS -->
+    <section class="tarjeta" id="subir">
+      <h2>Comparte tus fotos</h2>
+
+      <label class="campo">
+        <span>Tu nombre (opcional)</span>
+        <input type="text" id="autor" maxlength="40" placeholder="Ej: Laura" autocomplete="name">
+      </label>
+
+      <input type="file" id="archivos" accept="image/*" multiple hidden>
+      <button type="button" class="boton" id="btn-elegir">Tomar foto o elegir de la galería</button>
+      <p class="nota">Puedes elegir varias a la vez. Las fotos se reducen un poco antes de subir para que carguen rápido.</p>
+
+      <ul class="lista-subidas" id="lista-subidas" aria-live="polite"></ul>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="galeria-seccion" id="galeria-seccion">
+      <div class="galeria-cabecera">
+        <h2>Fotos de todos</h2>
+        <button type="button" class="boton boton-suave" id="btn-actualizar">Actualizar</button>
+      </div>
+      <p class="contador" id="contador"></p>
+
+      <div class="galeria" id="galeria"></div>
+
+      <p class="mensaje" id="mensaje-galeria"></p>
+      <button type="button" class="boton boton-suave" id="btn-mas" hidden>Ver más</button>
+    </section>
+
+    <footer class="pie">
+      <p>Con cariño, Bernardo & Angie</p>
+    </footer>
+  </main>
+
+  <!-- VISOR -->
+  <div class="visor" id="visor" hidden>
+    <button type="button" class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar">&times;</button>
+    <img id="visor-img" alt="Foto de la boda">
+    <a class="visor-descarga" id="visor-descarga" target="_blank" rel="noopener">Descargar</a>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
